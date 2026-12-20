@@ -2,13 +2,14 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Amir App",
-    short_name: "AmirApp",
-    description: "Amir App Progressive Web App",
+    name: "Sora Botanica",
+    short_name: "SoraBotanica",
+    description:
+      "Toko Online Resmi Sora Botanica — Skincare Lokal Alami D2C dengan checkout cepat, hitung ongkir otomatis, dan pesanan 24 jam.",
     start_url: "/",
     display: "standalone",
-    background_color: "#ffffff",
-    theme_color: "#000000",
+    background_color: "#f9faf8",
+    theme_color: "#166534",
     icons: [
       {
         src: "/icon-192x192.png",

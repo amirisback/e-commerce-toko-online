@@ -8,7 +8,7 @@ import { i18n } from "@/i18n/config";
 // Base URL for the site — update in .env for production (trailing slashes stripped)
 const rawSiteUrl = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
 const SITE_URL = rawSiteUrl.replace(/\/+$/, "");
-const SITE_NAME = process.env.NEXT_PUBLIC_APP_NAME || "Amir App";
+const SITE_NAME = process.env.NEXT_PUBLIC_APP_NAME || "Sora Botanica";
 
 export const seoConfig = {
   siteUrl: SITE_URL,
@@ -103,7 +103,7 @@ export function generateWebsiteJsonLd(locale: Locale): Record<string, unknown> {
       "@type": "SearchAction",
       target: {
         "@type": "EntryPoint",
-        urlTemplate: `${seoConfig.siteUrl}/search?q={search_term_string}`,
+        urlTemplate: `${seoConfig.siteUrl}/produk?q={search_term_string}`,
       },
       "query-input": "required name=search_term_string",
     },

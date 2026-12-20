@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="600" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F1F5EE"/>
+      <stop offset="100%" stop-color="#DDE7DB"/>
+    </linearGradient>
+    <linearGradient id="pump" x1="210" y1="160" x2="390" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#286B43"/>
+      <stop offset="100%" stop-color="#144528"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" rx="28" fill="url(#bg)"/>
+  <circle cx="300" cy="330" r="190" fill="#FFFFFF" fill-opacity="0.48"/>
+  <ellipse cx="300" cy="524" rx="108" ry="15" fill="#111C14" fill-opacity="0.14"/>
+  <g transform="translate(205 84)">
+    <path d="M84 18H144C152 18 156 24 156 32V42H134V34H84V18Z" fill="#111C14"/>
+    <rect x="74" y="14" width="38" height="44" rx="6" fill="#111C14"/>
+    <rect x="62" y="56" width="62" height="30" rx="6" fill="#E7E5DC" stroke="#C5C4B8" stroke-width="1.5"/>
+    <rect x="18" y="86" width="150" height="340" rx="28" fill="url(#pump)"/>
+    <path d="M36 120V394" stroke="#FFFFFF" stroke-opacity="0.2" stroke-width="8" stroke-linecap="round"/>
+    <rect x="34" y="152" width="118" height="206" rx="10" fill="#F9FAF8"/>
+    <text x="93" y="192" text-anchor="middle" fill="#166534" font-family="system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing="2.2">SORA</text>
+    <text x="93" y="209" text-anchor="middle" fill="#4C5C50" font-family="system-ui, sans-serif" font-size="8.5" letter-spacing="1.8">BOTANICA</text>
+    <text x="93" y="248" text-anchor="middle" fill="#111C14" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Matcha Amino</text>
+    <text x="93" y="268" text-anchor="middle" fill="#4C5C50" font-family="system-ui, sans-serif" font-size="10.5">Low-pH Gentle</text>
+    <text x="93" y="284" text-anchor="middle" fill="#4C5C50" font-family="system-ui, sans-serif" font-size="10.5">Gel Cleanser</text>
+    <text x="93" y="330" text-anchor="middle" fill="#166534" font-family="system-ui, sans-serif" font-size="9.5" font-weight="600">pH 5.2 · 100 ml</text>
+  </g>
+</svg>

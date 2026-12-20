@@ -2,13 +2,76 @@ import Image from "next/image";
 import Link from "next/link";
 import { getCurrentDictionary } from "@/lib/i18n-server";
 import { generateWebsiteJsonLd } from "@/lib/seo";
+import {
+  CATEGORY_META,
+  PRODUCTS,
+  SKIN_TYPE_LABELS,
+  getBestSellerProducts,
+} from "@/lib/store-data";
+import type { ProductCategory } from "@/lib/store-types";
+import { ProductCard } from "./_components/product-card";
+import { VoucherBanner } from "./_components/voucher-banner";
+import {
+  ArrowRightIcon,
+  CheckCircleIcon,
+  ClockIcon,
+  RecycleIcon,
+  ShieldCheckIcon,
+  SparklesIcon,
+  StarIcon,
+  TruckIcon,
+} from "./_components/icons";
+
+const CATEGORY_ORDER: ProductCategory[] = [
+  "serum",
+  "moisturizer",
+  "sunscreen",
+  "cleanser",
+  "toner",
+  "bundle",
+];
 
 export default async function Home() {
   const { locale, dict } = await getCurrentDictionary();
   const websiteJsonLd = generateWebsiteJsonLd(locale);
+  const bestSellers = getBestSellerProducts();
+  const curatedReviews = PRODUCTS.flatMap((product) =>
+    product.reviews.map((review) => ({
+      ...review,
+      productName: product.name,
+      productSlug: product.slug,
+    }))
+  ).slice(0, 3);
+
+  const d2cPillars = [
+    {
+      icon: SparklesIcon,
+      title: "Batch Produksi Paling Segar",
+      description:
+        "Produk dikirim langsung dari gudang berpendingin studio formulasi tanpa transit berbulan-bulan di perantara.",
+    },
+    {
+      icon: ShieldCheckIcon,
+      title: "Harga Jujur Tanpa Komisi",
+      description:
+        "Lebih hemat hingga 18% dibanding kanal pihak ketiga karena tidak ada markup komisi marketplace.",
+    },
+    {
+      icon: ClockIcon,
+      title: "Pesanan Otomatis 24 Jam",
+      description:
+        "Hitung ongkir otomatis, apply voucher SORA15, dan konfirmasi pembayaran instan kapan saja.",
+    },
+    {
+      icon: RecycleIcon,
+      title: "Kemasan FSC Ramah Bumi",
+      description:
+        "Setiap paket dibungkus honeycomb paper tanpa plastik bubble wrap berlebih dan botol kaca dapat didaur ulang.",
+    },
+  ];
 
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
+    <main className="flex-1 bg-background text-foreground">
       {/* JSON-LD Structured Data — WebSite */}
       <script
         type="application/ld+json"
@@ -17,76 +80,284 @@ export default async function Home() {
         }}
       />
 
-      <header className="w-full max-w-3xl flex justify-between items-center px-8 pt-8 sm:px-16">
-        <div className="text-sm font-semibold tracking-wide text-zinc-600 dark:text-zinc-400">
-          {dict.common.appName}
-        </div>
-        {/* Switchers disiapkan tetapi default di-hide/gone sampai ada request show dari user */}
-      </header>
+      {/* Hero Section */}
+      <section className="border-b border-border bg-gradient-to-b from-surface-sage/75 via-background to-background">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-12 lg:items-center lg:gap-12 lg:px-8 lg:py-20">
+          <div className="lg:col-span-6">
+            <span className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-surface-sage px-3.5 py-1.5 text-xs font-semibold text-primary">
+              <SparklesIcon className="h-3.5 w-3.5" />
+              Toko Resmi D2C · Tersertifikasi BPOM
+            </span>
 
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-24 px-8 sm:px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            {dict.home.subtitle}
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            {dict.home.description}{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              {dict.home.templates}
-            </a>{" "}
-            {dict.common.or}{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              {dict.home.learning}
-            </a>
-            .
-          </p>
+            <h1 className="mt-5 text-3xl font-semibold tracking-tight text-foreground sm:text-5xl sm:leading-[1.12]">
+              {dict.home.title}
+            </h1>
+
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+              {dict.home.subtitle}
+            </p>
+
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <Link
+                href="/produk"
+                className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-primary px-7 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
+              >
+                {dict.home.deployNow}
+                <ArrowRightIcon className="h-4 w-4" />
+              </Link>
+              <a
+                href="#best-sellers"
+                className="inline-flex h-12 items-center justify-center rounded-full border border-border bg-card px-7 text-sm font-semibold text-foreground transition-colors hover:bg-surface-sand"
+              >
+                {dict.home.documentation}
+              </a>
+            </div>
+
+            <div className="mt-8 grid grid-cols-3 gap-4 border-t border-border pt-6 text-xs sm:text-sm">
+              <div>
+                <p className="text-lg font-bold text-foreground tabular-nums sm:text-2xl">
+                  4.9/5
+                </p>
+                <p className="text-muted-foreground">Rating Pelanggan</p>
+              </div>
+              <div>
+                <p className="text-lg font-bold text-foreground tabular-nums sm:text-2xl">
+                  100%
+                </p>
+                <p className="text-muted-foreground">BPOM &amp; Vegan</p>
+              </div>
+              <div>
+                <p className="text-lg font-bold text-foreground tabular-nums sm:text-2xl">
+                  24 Jam
+                </p>
+                <p className="text-muted-foreground">Order Otomatis</p>
+              </div>
+            </div>
+          </div>
+
+          <div className="lg:col-span-6">
+            <div className="relative overflow-hidden rounded-3xl border border-border bg-surface-sage p-2 shadow-sm">
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-surface-sand/50">
+                <Image
+                  src="/images/hero-botanica.svg"
+                  alt="Koleksi Skincare Alami Sora Botanica"
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover"
+                />
+              </div>
+              <div className="absolute bottom-5 left-5 right-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border/80 bg-background/90 px-4 py-3 backdrop-blur-md">
+                <div className="flex items-center gap-2.5">
+                  <TruckIcon className="h-5 w-5 text-primary" />
+                  <div className="text-xs">
+                    <p className="font-semibold text-foreground">
+                      Gratis Ongkir s/d Rp 30.000
+                    </p>
+                    <p className="text-muted-foreground">
+                      Pakai kode{" "}
+                      <span className="font-mono font-semibold text-primary">
+                        ONGKIRGRATIS
+                      </span>
+                    </p>
+                  </div>
+                </div>
+                <Link
+                  href="/produk/daily-barrier-ritual-set"
+                  className="text-xs font-semibold text-primary underline-offset-4 hover:underline"
+                >
+                  Lihat Ritual Set →
+                </Link>
+              </div>
+            </div>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row w-full sm:w-auto">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            {dict.home.deployNow}
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {dict.home.documentation}
-          </a>
+      </section>
+
+      {/* Categories Section */}
+      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <h2 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+              {dict.home.categoriesTitle}
+            </h2>
+            <p className="mt-2 max-w-2xl text-sm text-muted-foreground sm:text-base">
+              {dict.home.categoriesSubtitle}
+            </p>
+          </div>
           <Link
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-indigo-500/30 bg-indigo-500/10 px-5 text-indigo-600 dark:text-indigo-400 transition-colors hover:bg-indigo-500/20 md:w-[158px]"
-            href="/demo-encryption"
+            href="/produk"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
           >
-            Demo Page
+            {dict.home.viewAllCatalog}
+            <ArrowRightIcon className="h-4 w-4" />
           </Link>
         </div>
-      </main>
-    </div>
+
+        <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+          {CATEGORY_ORDER.map((category) => {
+            const meta = CATEGORY_META[category];
+            return (
+              <Link
+                key={category}
+                href={`/produk?kategori=${category}`}
+                className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md"
+              >
+                <div className="relative aspect-square overflow-hidden bg-surface-sage/70">
+                  <Image
+                    src={meta.image}
+                    alt={meta.label}
+                    fill
+                    sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 16vw"
+                    className="object-cover transition-transform duration-300 group-hover:scale-105"
+                  />
+                </div>
+                <div className="p-3 text-center">
+                  <h3 className="text-sm font-semibold text-foreground group-hover:text-primary">
+                    {meta.label}
+                  </h3>
+                </div>
+              </Link>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Best Sellers Section */}
+      <section
+        id="best-sellers"
+        className="border-y border-border bg-surface-sand/40"
+      >
+        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <h2 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+                {dict.home.bestSellersTitle}
+              </h2>
+              <p className="mt-2 max-w-2xl text-sm text-muted-foreground sm:text-base">
+                {dict.home.bestSellersSubtitle}
+              </p>
+            </div>
+            <Link
+              href="/produk"
+              className="inline-flex h-10 items-center justify-center gap-2 rounded-full border border-border bg-card px-5 text-sm font-semibold text-foreground transition-colors hover:border-primary/40 hover:text-primary"
+            >
+              {dict.home.viewAllCatalog}
+              <ArrowRightIcon className="h-4 w-4" />
+            </Link>
+          </div>
+
+          <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {bestSellers.slice(0, 4).map((product) => (
+              <ProductCard
+                key={product.id}
+                product={product}
+                addToCartLabel={dict.catalog.addToCart}
+                addedLabel={dict.catalog.addedFeedback}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Why Buy Direct D2C */}
+      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-2xl text-center">
+          <h2 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+            {dict.home.whyD2cTitle}
+          </h2>
+          <p className="mt-2 text-sm text-muted-foreground sm:text-base">
+            {dict.home.whyD2cSubtitle}
+          </p>
+        </div>
+
+        <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {d2cPillars.map((pillar) => {
+            const Icon = pillar.icon;
+            return (
+              <div
+                key={pillar.title}
+                className="rounded-2xl border border-border bg-card p-6 transition-colors hover:border-primary/30"
+              >
+                <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-surface-sage text-primary">
+                  <Icon className="h-5 w-5" />
+                </span>
+                <h3 className="mt-4 text-base font-semibold text-foreground">
+                  {pillar.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  {pillar.description}
+                </p>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Voucher Banner */}
+      <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
+        <VoucherBanner
+          title={dict.home.voucherBannerTitle}
+          description={dict.home.voucherBannerDesc}
+          copyLabel={dict.home.copyCode}
+          copiedLabel={dict.home.voucherCopied}
+        />
+      </section>
+
+      {/* Verified Customer Reviews */}
+      <section className="border-t border-border bg-surface-sage/35">
+        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-2xl text-center">
+            <h2 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+              {dict.home.reviewsTitle}
+            </h2>
+            <p className="mt-2 text-sm text-muted-foreground sm:text-base">
+              {dict.home.reviewsSubtitle}
+            </p>
+          </div>
+
+          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+            {curatedReviews.map((review) => (
+              <article
+                key={review.id}
+                className="flex flex-col justify-between rounded-2xl border border-border bg-card p-6"
+              >
+                <div>
+                  <div className="flex items-center gap-0.5 text-amber-500">
+                    {Array.from({ length: review.rating }).map((_, idx) => (
+                      <StarIcon key={idx} className="h-4 w-4" />
+                    ))}
+                  </div>
+                  <p className="mt-4 text-sm leading-relaxed text-foreground">
+                    &ldquo;{review.comment}&rdquo;
+                  </p>
+                </div>
+
+                <div className="mt-6 border-t border-border pt-4">
+                  <div className="flex items-center justify-between gap-2">
+                    <p className="text-sm font-semibold text-foreground">
+                      {review.author}
+                    </p>
+                    <span className="inline-flex items-center gap-1 text-[11px] font-medium text-primary">
+                      <CheckCircleIcon className="h-3.5 w-3.5" />
+                      {dict.product.verifiedBuyer}
+                    </span>
+                  </div>
+                  <p className="mt-0.5 text-xs text-muted-foreground">
+                    {review.city} · Kulit {SKIN_TYPE_LABELS[review.skinType]}
+                  </p>
+                  <Link
+                    href={`/produk/${review.productSlug}`}
+                    className="mt-2 inline-block text-xs font-medium text-primary hover:underline"
+                  >
+                    {review.productName}
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    </main>
   );
 }

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="600" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F5F4EC"/>
+      <stop offset="100%" stop-color="#DCE8DF"/>
+    </linearGradient>
+    <linearGradient id="greenBox" x1="90" y1="180" x2="510" y2="490" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E743F"/>
+      <stop offset="100%" stop-color="#124E29"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" rx="28" fill="url(#bg)"/>
+  <circle cx="300" cy="310" r="210" fill="#FFFFFF" fill-opacity="0.45"/>
+  <ellipse cx="300" cy="512" rx="195" ry="18" fill="#111C14" fill-opacity="0.14"/>
+
+  <!-- Gift box silhouette behind -->
+  <rect x="92" y="220" width="416" height="278" rx="22" fill="url(#greenBox)"/>
+  <rect x="116" y="246" width="368" height="226" rx="14" fill="#F9FAF8" fill-opacity="0.08" stroke="#FFFFFF" stroke-opacity="0.2" stroke-width="1.5"/>
+
+  <!-- Trio bottles peeking above box -->
+  <g transform="translate(136 122)">
+    <rect x="20" y="0" width="52" height="32" rx="8" fill="#111C14"/>
+    <rect x="4" y="32" width="84" height="176" rx="18" fill="#E7E5DC" stroke="#C4C2B5" stroke-width="2"/>
+    <rect x="16" y="72" width="60" height="86" rx="6" fill="#FFFFFF"/>
+    <text x="46" y="114" text-anchor="middle" fill="#166534" font-family="system-ui, sans-serif" font-size="9" font-weight="700">CLEANSER</text>
+  </g>
+  <g transform="translate(254 88)">
+    <rect x="26" y="0" width="40" height="38" rx="10" fill="#111C14"/>
+    <rect x="16" y="36" width="60" height="24" rx="5" fill="#E7E5DC"/>
+    <rect x="4" y="60" width="84" height="190" rx="20" fill="#196F3A" stroke="#114C27" stroke-width="2"/>
+    <rect x="16" y="102" width="60" height="92" rx="6" fill="#F9FAF8"/>
+    <text x="46" y="148" text-anchor="middle" fill="#166534" font-family="system-ui, sans-serif" font-size="9" font-weight="700">SERUM</text>
+  </g>
+  <g transform="translate(372 138)">
+    <rect x="14" y="0" width="64" height="26" rx="8" fill="#166534"/>
+    <rect x="2" y="24" width="88" height="156" rx="18" fill="#FFFFFF" stroke="#D1D0C5" stroke-width="2"/>
+    <text x="46" y="106" text-anchor="middle" fill="#166534" font-family="system-ui, sans-serif" font-size="9" font-weight="700">CREAM</text>
+  </g>
+
+  <!-- Box front label -->
+  <rect x="148" y="302" width="304" height="148" rx="14" fill="#F9FAF8"/>
+  <text x="300" y="340" text-anchor="middle" fill="#166534" font-family="system-ui, sans-serif" font-size="14" font-weight="700" letter-spacing="3">SORA BOTANICA</text>
+  <text x="300" y="374" text-anchor="middle" fill="#111C14" font-family="system-ui, sans-serif" font-size="19" font-weight="700">Daily Barrier Ritual</text>
+  <text x="300" y="400" text-anchor="middle" fill="#4C5C50" font-family="system-ui, sans-serif" font-size="12">Cleanser + Centella Serum + Ceramide Cream</text>
+  <text x="300" y="428" text-anchor="middle" fill="#166534" font-family="system-ui, sans-serif" font-size="11" font-weight="700">Hemat 18% · Paket Lengkap D2C</text>
+</svg>

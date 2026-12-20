@@ -1,0 +1,976 @@
+import type {
+  CourierService,
+  PaymentMethod,
+  Product,
+  ProductCategory,
+  ShippingDestination,
+  SkinType,
+  Voucher,
+} from "./store-types";
+
+export const CATEGORY_META: Record<
+  ProductCategory,
+  { label: string; description: string; image: string }
+> = {
+  serum: {
+    label: "Serum",
+    description:
+      "Konsentrat aktif botani untuk menenangkan dan memperbaiki skin barrier.",
+    image: "/images/serum-centella.svg",
+  },
+  moisturizer: {
+    label: "Moisturizer",
+    description:
+      "Pelembap ringan pengunci hidrasi tanpa rasa lengket di iklim tropis.",
+    image: "/images/moisturizer-ceramide.svg",
+  },
+  sunscreen: {
+    label: "Sunscreen",
+    description:
+      "Perlindungan spektrum luas UV tanpa white cast dan ramah kulit sensitif.",
+    image: "/images/sunscreen-uv.svg",
+  },
+  cleanser: {
+    label: "Cleanser",
+    description:
+      "Pembersih wajah pH rendah berbasis asam amino dan ekstrak tumbuhan.",
+    image: "/images/cleanser-matcha.svg",
+  },
+  toner: {
+    label: "Toner & Essence",
+    description:
+      "Hidrasi lapisan pertama untuk menyeimbangkan pH dan pori-pori.",
+    image: "/images/toner-mugwort.svg",
+  },
+  bundle: {
+    label: "Ritual Set",
+    description:
+      "Paket perawatan harian hemat langsung dari studio formulasi Sora.",
+    image: "/images/bundle-glow.svg",
+  },
+};
+
+export const SKIN_TYPE_LABELS: Record<SkinType, string> = {
+  semua: "Semua Jenis Kulit",
+  berminyak: "Berminyak",
+  kering: "Kering",
+  sensitif: "Sensitif",
+  kombinasi: "Kombinasi",
+  berjerawat: "Berjerawat",
+};
+
+export const PRODUCTS: Product[] = [
+  {
+    id: "prod-centella-serum",
+    slug: "centella-calming-barrier-serum",
+    name: "Centella 5% Calming Barrier Serum",
+    tagline: "Redakan kemerahan & perkuat skin barrier dalam 14 hari",
+    category: "serum",
+    skinTypes: ["sensitif", "berjerawat", "kombinasi", "semua"],
+    bpomNumber: "NA18250104821",
+    keyIngredients: [
+      "5% Centella Asiatica Extract (Jawa Barat)",
+      "2% Panthenol (Pro-Vitamin B5)",
+      "1% Madecassoside",
+      "Hyaluronic Acid Complex",
+    ],
+    description:
+      "Serum bertekstur cair ringan dengan ekstrak Centella Asiatica segar hasil ekstraksi dingin untuk meredakan iritasi, kemerahan, dan menjaga elastisitas lapisan pelindung kulit tanpa pewangi sintetis.",
+    howToUse:
+      "Teteskan 3–4 tetes pada telapak tangan yang bersih setelah toner, tepuk lembut ke seluruh wajah dan leher pagi dan malam hari.",
+    image: "/images/serum-centella.svg",
+    gallery: [
+      "/images/serum-centella.svg",
+      "/images/hero-botanica.svg",
+      "/images/bundle-glow.svg",
+    ],
+    rating: 4.9,
+    reviewCount: 284,
+    isBestSeller: true,
+    isNew: false,
+    badge: "Best Seller",
+    variants: [
+      {
+        id: "var-centella-15",
+        label: "15 ml (Travel)",
+        size: "15 ml",
+        price: 118000,
+        compareAtPrice: 135000,
+        weightGrams: 110,
+        stock: 42,
+        sku: "SB-SRM-CNT15",
+      },
+      {
+        id: "var-centella-30",
+        label: "30 ml (Full Size)",
+        size: "30 ml",
+        price: 189000,
+        compareAtPrice: 215000,
+        weightGrams: 165,
+        stock: 64,
+        sku: "SB-SRM-CNT30",
+      },
+      {
+        id: "var-centella-50",
+        label: "50 ml (Value Refill)",
+        size: "50 ml",
+        price: 279000,
+        compareAtPrice: 325000,
+        weightGrams: 225,
+        stock: 11,
+        sku: "SB-SRM-CNT50",
+      },
+    ],
+    reviews: [
+      {
+        id: "rev-1",
+        author: "Nadia Pratiwi",
+        city: "Jakarta Selatan",
+        skinType: "sensitif",
+        rating: 5,
+        date: "2026-11-18",
+        verified: true,
+        variantLabel: "30 ml (Full Size)",
+        comment:
+          "Kemerahan di area pipi jauh berkurang sejak minggu pertama. Cepat meresap dan tidak perih di kulit sensitif saya.",
+      },
+      {
+        id: "rev-2",
+        author: "Dimas Mahendra",
+        city: "Bandung",
+        skinType: "berjerawat",
+        rating: 5,
+        date: "2026-11-10",
+        verified: true,
+        variantLabel: "30 ml (Full Size)",
+        comment:
+          "Botol ketiga beli langsung di web resmi. Kemasan rapi, batch baru, dan lebih hemat pakai kode SORA15.",
+      },
+    ],
+  },
+  {
+    id: "prod-ceramide-cream",
+    slug: "ceramide-dew-barrier-moisturizer",
+    name: "Ceramide Dew Barrier Moisturizer",
+    tagline: "Kunci kelembapan 48 jam dengan 5x Ceramide & Squalane",
+    category: "moisturizer",
+    skinTypes: ["kering", "sensitif", "kombinasi"],
+    bpomNumber: "NA18250105114",
+    keyIngredients: [
+      "5x Biomimetic Ceramide Complex",
+      "Plant-Derived Squalane (Zaitun)",
+      "Colloidal Oat Extract",
+      "Niacinamide 2%",
+    ],
+    description:
+      "Pelembap bertekstur pudding-cream lembut yang meleleh seketika saat menyentuh kulit. Memperbaiki skin barrier yang kering atau terkelupas akibat AC dan polusi harian tanpa menyumbat pori.",
+    howToUse:
+      "Ambil secukupnya dengan spatula bersih, ratakan pada wajah dan leher sebagai langkah penutup skincare pagi dan malam.",
+    image: "/images/moisturizer-ceramide.svg",
+    gallery: [
+      "/images/moisturizer-ceramide.svg",
+      "/images/hero-botanica.svg",
+      "/images/bundle-glow.svg",
+    ],
+    rating: 4.9,
+    reviewCount: 219,
+    isBestSeller: true,
+    isNew: false,
+    badge: "Favorit Kulit Kering",
+    variants: [
+      {
+        id: "var-ceramide-30",
+        label: "30 g (Compact Jar)",
+        size: "30 g",
+        price: 139000,
+        compareAtPrice: 155000,
+        weightGrams: 140,
+        stock: 35,
+        sku: "SB-MST-CRM30",
+      },
+      {
+        id: "var-ceramide-50",
+        label: "50 g (Full Jar)",
+        size: "50 g",
+        price: 198000,
+        compareAtPrice: 229000,
+        weightGrams: 210,
+        stock: 52,
+        sku: "SB-MST-CRM50",
+      },
+    ],
+    reviews: [
+      {
+        id: "rev-3",
+        author: "Clarissa Wijaya",
+        city: "Surabaya",
+        skinType: "kering",
+        rating: 5,
+        date: "2026-11-22",
+        verified: true,
+        variantLabel: "50 g (Full Jar)",
+        comment:
+          "Makeup jadi jauh lebih menempel dan tidak patchy lagi di area hidung. Teksturnya rich tapi cepat set.",
+      },
+    ],
+  },
+  {
+    id: "prod-uv-shield",
+    slug: "botanical-uv-shield-spf50",
+    name: "Botanical UV Shield SPF 50+ PA++++",
+    tagline: "Sunscreen hybrid ringan, nol white cast, nol perih di mata",
+    category: "sunscreen",
+    skinTypes: ["semua", "berminyak", "sensitif", "kombinasi"],
+    bpomNumber: "NA18251702109",
+    keyIngredients: [
+      "Broad Spectrum UV Filters (In-Vivo Tested)",
+      "Green Tea Polyphenols",
+      "Bisabolol Alami",
+      "Ectoin 0.5%",
+    ],
+    description:
+      "Tabir surya harian dengan hasil akhir satin-matte alami yang nyaman untuk kulit tropis. Mengandung antioksidan teh hijau untuk melindungi kulit dari radikal bebas dan sinar biru.",
+    howToUse:
+      "Aplikasikan sebanyak 2 ruas jari secara merata ke wajah dan leher 15 menit sebelum beraktivitas di luar ruangan. Ulangi setiap 3 jam.",
+    image: "/images/sunscreen-uv.svg",
+    gallery: ["/images/sunscreen-uv.svg", "/images/hero-botanica.svg"],
+    rating: 4.8,
+    reviewCount: 312,
+    isBestSeller: true,
+    isNew: false,
+    badge: "In-Vivo SPF 50+",
+    variants: [
+      {
+        id: "var-uv-30",
+        label: "30 ml (Pocket Tube)",
+        size: "30 ml",
+        price: 109000,
+        compareAtPrice: 125000,
+        weightGrams: 85,
+        stock: 58,
+        sku: "SB-SUN-UV30",
+      },
+      {
+        id: "var-uv-50",
+        label: "50 ml (Daily Tube)",
+        size: "50 ml",
+        price: 159000,
+        compareAtPrice: 185000,
+        weightGrams: 120,
+        stock: 74,
+        sku: "SB-SUN-UV50",
+      },
+    ],
+    reviews: [
+      {
+        id: "rev-4",
+        author: "Raka Yudhistira",
+        city: "Yogyakarta",
+        skinType: "berminyak",
+        rating: 5,
+        date: "2026-11-15",
+        verified: true,
+        variantLabel: "50 ml (Daily Tube)",
+        comment:
+          "Dipakai naik motor siang hari tetap ringan, tidak berminyak, dan benar-benar tidak ada white cast di kulit sawo matang.",
+      },
+    ],
+  },
+  {
+    id: "prod-matcha-cleanser",
+    slug: "matcha-amino-gentle-cleanser",
+    name: "Matcha Amino Gentle Cleanser",
+    tagline: "Bersih tuntas tanpa rasa ketarik, pH seimbang 5.2",
+    category: "cleanser",
+    skinTypes: ["semua", "berminyak", "berjerawat", "sensitif"],
+    bpomNumber: "NA18251203347",
+    keyIngredients: [
+      "Organic Matcha Leaf Extract",
+      "Sodium Cocoyl Glycinate (Amino Acid)",
+      "Allantoin 0.3%",
+      "Glycerin Nabati",
+    ],
+    description:
+      "Gel pembersih wajah bebas SLS dan alkohol dengan busa mikro lembut. Mengangkat debu, sebum berlebih, dan sisa sunscreen sambil menjaga kelembapan alami kulit.",
+    howToUse:
+      "Busakan 1–2 pump dengan sedikit air, pijat lembut pada wajah yang basah selama 30 detik, lalu bilas hingga bersih.",
+    image: "/images/cleanser-matcha.svg",
+    gallery: ["/images/cleanser-matcha.svg", "/images/bundle-glow.svg"],
+    rating: 4.9,
+    reviewCount: 196,
+    isBestSeller: true,
+    isNew: false,
+    badge: "pH 5.2 Low-Irritation",
+    variants: [
+      {
+        id: "var-matcha-100",
+        label: "100 ml (Pump Bottle)",
+        size: "100 ml",
+        price: 98000,
+        compareAtPrice: 115000,
+        weightGrams: 175,
+        stock: 80,
+        sku: "SB-CLN-MTC100",
+      },
+      {
+        id: "var-matcha-200",
+        label: "200 ml (Refill Pouch)",
+        size: "200 ml",
+        price: 168000,
+        compareAtPrice: 196000,
+        weightGrams: 265,
+        stock: 29,
+        sku: "SB-CLN-MTC200",
+      },
+    ],
+    reviews: [
+      {
+        id: "rev-5",
+        author: "Tania Kusuma",
+        city: "Bekasi",
+        skinType: "kombinasi",
+        rating: 5,
+        date: "2026-11-19",
+        verified: true,
+        variantLabel: "100 ml (Pump Bottle)",
+        comment:
+          "Aroma teh alaminya menenangkan sekali. Habis cuci muka terasa lembap dan kenyal, bukan kesat kering.",
+      },
+    ],
+  },
+  {
+    id: "prod-bakuchiol-serum",
+    slug: "bakuchiol-botanical-night-serum",
+    name: "Bakuchiol 1% Botanical Night Serum",
+    tagline: "Alternatif retinol nabati untuk tekstur halus & elastis",
+    category: "serum",
+    skinTypes: ["kering", "kombinasi", "sensitif", "semua"],
+    bpomNumber: "NA18252001892",
+    keyIngredients: [
+      "1% Pure Babchi Bakuchiol",
+      "Peptide Tri-Complex",
+      "Rosehip Seed Oil",
+      "Vitamin E Tocopherol",
+    ],
+    description:
+      "Serum malam berbasis Bakuchiol murni yang bekerja menstimulasi regenerasi sel kulit dan menyamarkan garis halus tanpa efek mengelupas atau sensitivitas matahari seperti retinol sintetis.",
+    howToUse:
+      "Gunakan 2–3 tetes pada malam hari setelah toner, lanjutkan dengan moisturizer. Aman digunakan ibu hamil dan pemula anti-aging.",
+    image: "/images/serum-bakuchiol.svg",
+    gallery: ["/images/serum-bakuchiol.svg", "/images/hero-botanica.svg"],
+    rating: 4.8,
+    reviewCount: 147,
+    isBestSeller: false,
+    isNew: true,
+    badge: "Formula Baru",
+    variants: [
+      {
+        id: "var-bakuchiol-15",
+        label: "15 ml (Starter)",
+        size: "15 ml",
+        price: 145000,
+        weightGrams: 110,
+        stock: 27,
+        sku: "SB-SRM-BKC15",
+      },
+      {
+        id: "var-bakuchiol-30",
+        label: "30 ml (Full Size)",
+        size: "30 ml",
+        price: 229000,
+        compareAtPrice: 259000,
+        weightGrams: 165,
+        stock: 18,
+        sku: "SB-SRM-BKC30",
+      },
+    ],
+    reviews: [
+      {
+        id: "rev-6",
+        author: "Sarah Hendrawan",
+        city: "Tangerang",
+        skinType: "kering",
+        rating: 5,
+        date: "2026-11-24",
+        verified: true,
+        variantLabel: "30 ml (Full Size)",
+        comment:
+          "Akhirnya ketemu serum anti-aging yang tidak bikin purging atau kering. Bangun tidur kulit terasa plumpy.",
+      },
+    ],
+  },
+  {
+    id: "prod-moringa-gel",
+    slug: "moringa-hydra-cooling-gel",
+    name: "Moringa Hydra Cooling Gel",
+    tagline: "Pelembap gel bebas minyak untuk kulit berminyak & berjerawat",
+    category: "moisturizer",
+    skinTypes: ["berminyak", "berjerawat", "kombinasi"],
+    bpomNumber: "NA18250106220",
+    keyIngredients: [
+      "Moringa Oleifera Seed Extract",
+      "Zinc PCA 1%",
+      "4D Hyaluronic Acid",
+      "Aloe Barbadensis Juice",
+    ],
+    description:
+      "Pelembap water-gel transparan yang langsung memberi sensasi sejuk dan mengontrol produksi sebum hingga 8 jam. Non-comedogenic dan cepat menyerap.",
+    howToUse:
+      "Oleskan tipis dan merata pada seluruh wajah setelah serum. Ideal dipakai sebelum sunscreen dan makeup.",
+    image: "/images/moisturizer-gel.svg",
+    gallery: ["/images/moisturizer-gel.svg", "/images/hero-botanica.svg"],
+    rating: 4.8,
+    reviewCount: 164,
+    isBestSeller: false,
+    isNew: false,
+    variants: [
+      {
+        id: "var-moringa-50",
+        label: "50 g (Full Jar)",
+        size: "50 g",
+        price: 165000,
+        compareAtPrice: 189000,
+        weightGrams: 195,
+        stock: 46,
+        sku: "SB-MST-MRG50",
+      },
+    ],
+    reviews: [
+      {
+        id: "rev-7",
+        author: "Bagas Prakoso",
+        city: "Semarang",
+        skinType: "berminyak",
+        rating: 5,
+        date: "2026-11-12",
+        verified: true,
+        variantLabel: "50 g (Full Jar)",
+        comment:
+          "Minyak di T-zone jauh lebih terkontrol dan terasa dingin pas dipakai setelah pulang kerja.",
+      },
+    ],
+  },
+  {
+    id: "prod-mugwort-essence",
+    slug: "mugwort-pore-balancing-essence",
+    name: "Mugwort 70% Pore Balancing Essence",
+    tagline: "Essence toner penenang beruntusan & hidrasi berlapis",
+    category: "toner",
+    skinTypes: ["berjerawat", "sensitif", "kombinasi", "semua"],
+    bpomNumber: "NA18251204108",
+    keyIngredients: [
+      "70% Artemisia Princeps (Mugwort) Water",
+      "PHA 1% (Gluconolactone)",
+      "Beta-Glucan",
+      "Centella Leaf Water",
+    ],
+    description:
+      "Toner-essence berbahan dasar air Mugwort fermentasi murni yang menenangkan kulit reaktif, membantu eksfoliasi sangat lembut dengan PHA, dan mempersiapkan kulit menyerap serum lebih optimal.",
+    howToUse:
+      "Tuang ke kapas atau telapak tangan, tepuk perlahan pada wajah bersih. Dapat digunakan sebagai kompres CSM selama 5 menit.",
+    image: "/images/toner-mugwort.svg",
+    gallery: ["/images/toner-mugwort.svg", "/images/hero-botanica.svg"],
+    rating: 4.9,
+    reviewCount: 138,
+    isBestSeller: false,
+    isNew: true,
+    badge: "70% Mugwort",
+    variants: [
+      {
+        id: "var-mugwort-120",
+        label: "120 ml (Glass Bottle)",
+        size: "120 ml",
+        price: 149000,
+        compareAtPrice: 169000,
+        weightGrams: 260,
+        stock: 31,
+        sku: "SB-TNR-MGW120",
+      },
+    ],
+    reviews: [
+      {
+        id: "rev-8",
+        author: "Aulia Rahmadani",
+        city: "Malang",
+        skinType: "berjerawat",
+        rating: 5,
+        date: "2026-11-20",
+        verified: true,
+        variantLabel: "120 ml (Glass Bottle)",
+        comment:
+          "Dipakai jadi kompres kapas di jerawat meradang semalaman langsung kempes pagi harinya.",
+      },
+    ],
+  },
+  {
+    id: "prod-oat-balm",
+    slug: "oat-chamomile-melting-balm",
+    name: "Oat & Chamomile Melting Balm",
+    tagline: "First cleanser lembut peluruh makeup waterproof & sunscreen",
+    category: "cleanser",
+    skinTypes: ["kering", "sensitif", "semua"],
+    bpomNumber: "NA18251205091",
+    keyIngredients: [
+      "Avena Sativa (Oat) Kernel Oil",
+      "Roman Chamomile Extract",
+      "Sunflower Seed Oil",
+      "Bisabolol",
+    ],
+    description:
+      "Cleansing balm bertekstur sorbet yang berubah menjadi minyak halus lalu teremulsi sempurna dengan air tanpa meninggalkan residu berkabut di mata.",
+    howToUse:
+      "Pijat lembut pada wajah kering selama 40 detik, tambahkan sedikit air hangat untuk emulsi susu, lalu bilas bersih.",
+    image: "/images/cleanser-oat.svg",
+    gallery: ["/images/cleanser-oat.svg"],
+    rating: 4.8,
+    reviewCount: 94,
+    isBestSeller: false,
+    isNew: false,
+    variants: [
+      {
+        id: "var-oat-80",
+        label: "80 g (With Spatula)",
+        size: "80 g",
+        price: 142000,
+        weightGrams: 190,
+        stock: 23,
+        sku: "SB-CLN-OAT80",
+      },
+    ],
+    reviews: [
+      {
+        id: "rev-9",
+        author: "Vania Lestari",
+        city: "Denpasar",
+        skinType: "sensitif",
+        rating: 5,
+        date: "2026-11-11",
+        verified: true,
+        variantLabel: "80 g (With Spatula)",
+        comment:
+          "Maskara waterproof langsung luntur tanpa perlu digosok keras dan tidak bikin mata buram.",
+      },
+    ],
+  },
+  {
+    id: "prod-uv-mist",
+    slug: "green-tea-uv-mist-spf45",
+    name: "Green Tea UV Mist SPF 45 PA+++",
+    tagline: "Reapply sunscreen praktis di atas makeup dengan kabut mikro",
+    category: "sunscreen",
+    skinTypes: ["semua", "berminyak", "kombinasi"],
+    bpomNumber: "NA18251703044",
+    keyIngredients: [
+      "Camellia Sinensis Leaf Water",
+      "Niacinamide 1%",
+      "UV Shield Micro-Emulsion",
+      "Panthenol",
+    ],
+    description:
+      "Sunscreen spray berpartikel halus yang menyegarkan wajah siang hari tanpa merusak complexion. Praktis dibawa di tas kerja atau saat traveling.",
+    howToUse:
+      "Kocok perlahan, semprot merata dari jarak 15–20 cm dengan mata dan mulut tertutup setiap 3 jam sekali.",
+    image: "/images/sunscreen-mist.svg",
+    gallery: ["/images/sunscreen-mist.svg"],
+    rating: 4.7,
+    reviewCount: 112,
+    isBestSeller: false,
+    isNew: true,
+    variants: [
+      {
+        id: "var-mist-60",
+        label: "60 ml (Travel Mist)",
+        size: "60 ml",
+        price: 129000,
+        compareAtPrice: 149000,
+        weightGrams: 135,
+        stock: 7,
+        sku: "SB-SUN-MST60",
+      },
+    ],
+    reviews: [
+      {
+        id: "rev-10",
+        author: "Mellisa Putri",
+        city: "Jakarta Pusat",
+        skinType: "kombinasi",
+        rating: 5,
+        date: "2026-11-16",
+        verified: true,
+        variantLabel: "60 ml (Travel Mist)",
+        comment:
+          "Nozzle spray-nya super halus! Enak banget buat reapply di kantor tanpa perlu cuci muka ulang.",
+      },
+    ],
+  },
+  {
+    id: "prod-barrier-bundle",
+    slug: "daily-barrier-ritual-set",
+    name: "Daily Barrier Ritual Set (3-Step)",
+    tagline:
+      "Matcha Cleanser + Centella Serum + Ceramide Dew Cream (Hemat 18%)",
+    category: "bundle",
+    skinTypes: ["semua", "sensitif", "kering", "kombinasi"],
+    bpomNumber: "BPOM Certified Trio",
+    keyIngredients: [
+      "Matcha Amino Cleanser 100 ml",
+      "Centella 5% Calming Serum 30 ml",
+      "Ceramide Dew Moisturizer 50 g",
+      "Hardbox Ramah Lingkungan FSC",
+    ],
+    description:
+      "Paket perawatan inti 3 langkah untuk membangun ulang skin barrier sehat dari dasar. Harga khusus eksklusif pembelian langsung D2C tanpa komisi marketplace.",
+    howToUse:
+      "Langkah 1: Bersihkan dengan Matcha Cleanser. Langkah 2: Tenangkan dengan Centella Serum. Langkah 3: Kunci hidrasi dengan Ceramide Dew.",
+    image: "/images/bundle-glow.svg",
+    gallery: [
+      "/images/bundle-glow.svg",
+      "/images/serum-centella.svg",
+      "/images/moisturizer-ceramide.svg",
+    ],
+    rating: 5.0,
+    reviewCount: 175,
+    isBestSeller: true,
+    isNew: false,
+    badge: "Hemat 18%",
+    variants: [
+      {
+        id: "var-bundle-full",
+        label: "Full Size 3-Step Box",
+        size: "3 Produk Full Size",
+        price: 398000,
+        compareAtPrice: 485000,
+        weightGrams: 560,
+        stock: 22,
+        sku: "SB-BND-BAR3",
+      },
+    ],
+    reviews: [
+      {
+        id: "rev-11",
+        author: "Karina Salsabila",
+        city: "Depok",
+        skinType: "sensitif",
+        rating: 5,
+        date: "2026-11-25",
+        verified: true,
+        variantLabel: "Full Size 3-Step Box",
+        comment:
+          "Paket paling worth it. Dikemas aman dengan honeycomb paper tanpa plastik bubble berlebihan, plus dapat diskon voucher SORA15.",
+      },
+    ],
+  },
+];
+
+export const VOUCHERS: Voucher[] = [
+  {
+    code: "SORA15",
+    title: "Diskon 15% Langsung D2C",
+    description:
+      "Potongan 15% hingga Rp 75.000 dengan minimal belanja Rp 150.000.",
+    type: "percent",
+    value: 15,
+    minSubtotal: 150000,
+    maxDiscount: 75000,
+  },
+  {
+    code: "ONGKIRGRATIS",
+    title: "Gratis Ongkir Seluruh Indonesia",
+    description:
+      "Subsidi ongkos kirim hingga Rp 30.000 untuk transaksi minimal Rp 120.000.",
+    type: "shipping",
+    value: 30000,
+    minSubtotal: 120000,
+  },
+  {
+    code: "GLOW25",
+    title: "Potongan Langsung Rp 25.000",
+    description: "Hemat Rp 25.000 untuk pembelian minimal Rp 200.000.",
+    type: "fixed",
+    value: 25000,
+    minSubtotal: 200000,
+  },
+];
+
+export const SHIPPING_DESTINATIONS: ShippingDestination[] = [
+  {
+    id: "jaksel",
+    city: "Jakarta Selatan",
+    province: "DKI Jakarta",
+    zone: "jabodetabek",
+    baseRatePerKg: 10000,
+    instantAvailable: true,
+  },
+  {
+    id: "jakpus",
+    city: "Jakarta Pusat",
+    province: "DKI Jakarta",
+    zone: "jabodetabek",
+    baseRatePerKg: 10000,
+    instantAvailable: true,
+  },
+  {
+    id: "bekasi",
+    city: "Bekasi",
+    province: "Jawa Barat",
+    zone: "jabodetabek",
+    baseRatePerKg: 11000,
+    instantAvailable: true,
+  },
+  {
+    id: "depok",
+    city: "Depok",
+    province: "Jawa Barat",
+    zone: "jabodetabek",
+    baseRatePerKg: 11000,
+    instantAvailable: true,
+  },
+  {
+    id: "tangerang",
+    city: "Tangerang Selatan",
+    province: "Banten",
+    zone: "jabodetabek",
+    baseRatePerKg: 11000,
+    instantAvailable: true,
+  },
+  {
+    id: "bogor",
+    city: "Bogor",
+    province: "Jawa Barat",
+    zone: "jabodetabek",
+    baseRatePerKg: 12000,
+    instantAvailable: true,
+  },
+  {
+    id: "bandung",
+    city: "Bandung",
+    province: "Jawa Barat",
+    zone: "jawa",
+    baseRatePerKg: 14000,
+    instantAvailable: true,
+  },
+  {
+    id: "semarang",
+    city: "Semarang",
+    province: "Jawa Tengah",
+    zone: "jawa",
+    baseRatePerKg: 18000,
+    instantAvailable: false,
+  },
+  {
+    id: "yogyakarta",
+    city: "Yogyakarta",
+    province: "DI Yogyakarta",
+    zone: "jawa",
+    baseRatePerKg: 18000,
+    instantAvailable: false,
+  },
+  {
+    id: "surabaya",
+    city: "Surabaya",
+    province: "Jawa Timur",
+    zone: "jawa",
+    baseRatePerKg: 20000,
+    instantAvailable: false,
+  },
+  {
+    id: "malang",
+    city: "Malang",
+    province: "Jawa Timur",
+    zone: "jawa",
+    baseRatePerKg: 22000,
+    instantAvailable: false,
+  },
+  {
+    id: "denpasar",
+    city: "Denpasar",
+    province: "Bali",
+    zone: "bali_sumatera",
+    baseRatePerKg: 27000,
+    instantAvailable: false,
+  },
+  {
+    id: "medan",
+    city: "Medan",
+    province: "Sumatera Utara",
+    zone: "bali_sumatera",
+    baseRatePerKg: 32000,
+    instantAvailable: false,
+  },
+  {
+    id: "makassar",
+    city: "Makassar",
+    province: "Sulawesi Selatan",
+    zone: "luar_jawa",
+    baseRatePerKg: 38000,
+    instantAvailable: false,
+  },
+];
+
+export const COURIER_SERVICES: CourierService[] = [
+  {
+    id: "jne-reg",
+    courier: "JNE",
+    serviceName: "JNE Reguler",
+    etaDays: "2–3 hari kerja",
+    multiplier: 1.0,
+    baseExtra: 0,
+  },
+  {
+    id: "jne-yes",
+    courier: "JNE",
+    serviceName: "JNE YES (Besok Sampai)",
+    etaDays: "1 hari kerja",
+    multiplier: 1.55,
+    baseExtra: 4000,
+  },
+  {
+    id: "jnt-ez",
+    courier: "J&T",
+    serviceName: "J&T Express EZ",
+    etaDays: "2–3 hari kerja",
+    multiplier: 1.05,
+    baseExtra: 1000,
+  },
+  {
+    id: "sicepat-halu",
+    courier: "SiCepat",
+    serviceName: "SiCepat Halu",
+    etaDays: "2–4 hari kerja",
+    multiplier: 0.9,
+    baseExtra: 0,
+  },
+  {
+    id: "sicepat-best",
+    courier: "SiCepat",
+    serviceName: "SiCepat BEST",
+    etaDays: "1–2 hari kerja",
+    multiplier: 1.4,
+    baseExtra: 2000,
+  },
+  {
+    id: "instan-sameday",
+    courier: "Instan",
+    serviceName: "Instan Same-Day (GoSend / Grab)",
+    etaDays: "3–6 jam hari ini",
+    multiplier: 1.8,
+    baseExtra: 12000,
+    isInstant: true,
+  },
+];
+
+export const PAYMENT_METHODS: PaymentMethod[] = [
+  {
+    id: "qris-instant",
+    group: "qris",
+    name: "QRIS Instan (Otomatis)",
+    subtitle: "Scan via BCA Mobile, Livin, GoPay, OVO, Dana, ShopeePay",
+    fee: 0,
+    accountCode: "QRIS-SORA-99281746",
+    instructions: [
+      "Buka aplikasi mobile banking atau e-wallet pilihan Anda.",
+      "Pilih menu Scan QRIS dan pindai kode pembayaran Sora Botanica.",
+      "Pastikan nominal sesuai total invoice lalu konfirmasi pembayaran.",
+    ],
+  },
+  {
+    id: "va-bca",
+    group: "va",
+    name: "BCA Virtual Account",
+    subtitle: "Verifikasi otomatis 24 jam tanpa unggah bukti transfer",
+    fee: 0,
+    accountCode: "3901 0812 9400 7721",
+    instructions: [
+      "Buka myBCA atau BCA Mobile, pilih m-Transfer > BCA Virtual Account.",
+      "Masukkan nomor Virtual Account 3901 0812 9400 7721.",
+      "Periksa nama merchant SORA BOTANICA ID lalu selesaikan pembayaran.",
+    ],
+  },
+  {
+    id: "va-mandiri",
+    group: "va",
+    name: "Mandiri Virtual Account",
+    subtitle: "Livin' by Mandiri & ATM Mandiri",
+    fee: 0,
+    accountCode: "8890 8012 4401 2098",
+    instructions: [
+      "Buka Livin' by Mandiri dan pilih menu Bayar > E-Commerce.",
+      "Masukkan kode pembayaran 8890 8012 4401 2098.",
+      "Konfirmasi nominal invoice dan masukkan PIN transaksi.",
+    ],
+  },
+  {
+    id: "va-bni",
+    group: "va",
+    name: "BNI Virtual Account",
+    subtitle: "wondr by BNI & ATM BNI",
+    fee: 0,
+    accountCode: "8277 0091 3348 1120",
+    instructions: [
+      "Buka aplikasi BNI Mobile / wondr, pilih menu Transfer > Virtual Account Billing.",
+      "Masukkan nomor VA 8277 0091 3348 1120 dan konfirmasi nominal.",
+    ],
+  },
+  {
+    id: "ewallet-gopay",
+    group: "ewallet",
+    name: "GoPay",
+    subtitle: "Bayar langsung via aplikasi Gojek / GoPay",
+    fee: 0,
+    accountCode: "GOPAY-SORA-247",
+    instructions: [
+      "Klik konfirmasi pembayaran untuk membuka tautan autentikasi GoPay.",
+      "Verifikasi transaksi dengan PIN GoPay Anda.",
+    ],
+  },
+  {
+    id: "ewallet-ovo",
+    group: "ewallet",
+    name: "OVO",
+    subtitle: "Notifikasi push langsung ke aplikasi OVO",
+    fee: 0,
+    accountCode: "OVO-SORA-247",
+    instructions: [
+      "Cek notifikasi pembayaran di aplikasi OVO dalam 60 detik.",
+      "Konfirmasi pembayaran atas nama Sora Botanica Official.",
+    ],
+  },
+  {
+    id: "ewallet-shopeepay",
+    group: "ewallet",
+    name: "ShopeePay",
+    subtitle: "Konfirmasi instan via aplikasi ShopeePay",
+    fee: 0,
+    accountCode: "SPAY-SORA-247",
+    instructions: [
+      "Buka tautan ShopeePay dan konfirmasi pembayaran dengan PIN.",
+    ],
+  },
+  {
+    id: "card-visa-mc",
+    group: "card",
+    name: "Kartu Kredit / Debit Online",
+    subtitle: "Visa, Mastercard, JCB — Terenkripsi 3D Secure",
+    fee: 2500,
+    accountCode: "CARD-3DS-SORA",
+    instructions: [
+      "Transaksi diproses melalui simulasi payment gateway 3D Secure.",
+      "Biaya pemrosesan kartu sebesar Rp 2.500 sudah termasuk dalam total.",
+    ],
+  },
+];
+
+export function getProductBySlug(slug: string): Product | undefined {
+  return PRODUCTS.find((product) => product.slug === slug);
+}
+
+export function getBestSellerProducts(): Product[] {
+  return PRODUCTS.filter((product) => product.isBestSeller);
+}
+
+export function getRelatedProducts(currentSlug: string, limit = 4): Product[] {
+  return PRODUCTS.filter((product) => product.slug !== currentSlug).slice(
+    0,
+    limit
+  );
+}

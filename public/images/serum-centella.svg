@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="600" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F5F5EE"/>
+      <stop offset="100%" stop-color="#E3ECE5"/>
+    </linearGradient>
+    <linearGradient id="bottle" x1="210" y1="180" x2="390" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E7B41"/>
+      <stop offset="55%" stop-color="#166534"/>
+      <stop offset="100%" stop-color="#0E4423"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" rx="28" fill="url(#bg)"/>
+  <circle cx="300" cy="330" r="190" fill="#FFFFFF" fill-opacity="0.48"/>
+  <ellipse cx="300" cy="516" rx="110" ry="16" fill="#111C14" fill-opacity="0.12"/>
+  <g transform="translate(210 92)">
+    <path d="M68 18C68 8 76 0 86 0H94C104 0 112 8 112 18V58H68V18Z" fill="#111C14"/>
+    <rect x="54" y="54" width="72" height="34" rx="6" fill="#E7E5DC" stroke="#C5C3B6" stroke-width="1.5"/>
+    <path d="M52 88H128L154 134C158 142 160 150 160 160V386C160 402 147 416 130 416H50C33 416 20 402 20 386V160C20 150 22 142 26 134L52 88Z" fill="url(#bottle)"/>
+    <path d="M38 158V384" stroke="#FFFFFF" stroke-opacity="0.24" stroke-width="8" stroke-linecap="round"/>
+    <rect x="34" y="176" width="112" height="184" rx="8" fill="#F9FAF8"/>
+    <text x="90" y="216" text-anchor="middle" fill="#166534" font-family="system-ui, sans-serif" font-size="14" font-weight="700" letter-spacing="2.4">SORA</text>
+    <text x="90" y="234" text-anchor="middle" fill="#4C5C50" font-family="system-ui, sans-serif" font-size="9" letter-spacing="2">BOTANICA</text>
+    <line x1="52" y1="248" x2="128" y2="248" stroke="#166534" stroke-opacity="0.2" stroke-width="1"/>
+    <text x="90" y="276" text-anchor="middle" fill="#111C14" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Centella 5%</text>
+    <text x="90" y="295" text-anchor="middle" fill="#4C5C50" font-family="system-ui, sans-serif" font-size="10">Calming Barrier</text>
+    <text x="90" y="311" text-anchor="middle" fill="#4C5C50" font-family="system-ui, sans-serif" font-size="10">Serum</text>
+    <text x="90" y="344" text-anchor="middle" fill="#166534" font-family="system-ui, sans-serif" font-size="9" font-weight="600">pH 5.5 · 30 ml</text>
+  </g>
+</svg>

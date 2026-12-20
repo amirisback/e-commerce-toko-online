@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="600" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F2F5F0"/>
+      <stop offset="100%" stop-color="#E1E8DF"/>
+    </linearGradient>
+    <linearGradient id="essence" x1="210" y1="140" x2="390" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D7E6D8"/>
+      <stop offset="50%" stop-color="#B9D4BC"/>
+      <stop offset="100%" stop-color="#96BD9B"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" rx="28" fill="url(#bg)"/>
+  <circle cx="300" cy="320" r="190" fill="#FFFFFF" fill-opacity="0.5"/>
+  <ellipse cx="300" cy="524" rx="100" ry="15" fill="#111C14" fill-opacity="0.12"/>
+  <g transform="translate(212 80)">
+    <rect x="46" y="0" width="84" height="54" rx="10" fill="#111C14"/>
+    <path d="M52 54H124L154 114C158 122 160 132 160 142V404C160 420 147 434 130 434H46C29 434 16 420 16 404V142C16 132 18 122 22 114L52 54Z" fill="url(#essence)" stroke="#8BB290" stroke-width="2"/>
+    <path d="M36 140V398" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="8" stroke-linecap="round"/>
+    <rect x="32" y="166" width="112" height="204" rx="10" fill="#F9FAF8" fill-opacity="0.95"/>
+    <text x="88" y="206" text-anchor="middle" fill="#166534" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700" letter-spacing="2.2">SORA</text>
+    <text x="88" y="224" text-anchor="middle" fill="#4C5C50" font-family="system-ui, sans-serif" font-size="8.5" letter-spacing="2">BOTANICA</text>
+    <text x="88" y="264" text-anchor="middle" fill="#111C14" font-family="system-ui, sans-serif" font-size="13" font-weight="700">Mugwort 70%</text>
+    <text x="88" y="284" text-anchor="middle" fill="#4C5C50" font-family="system-ui, sans-serif" font-size="10">Pore Balancing</text>
+    <text x="88" y="300" text-anchor="middle" fill="#4C5C50" font-family="system-ui, sans-serif" font-size="10">Botanical Essence</text>
+    <text x="88" y="344" text-anchor="middle" fill="#166534" font-family="system-ui, sans-serif" font-size="9.5" font-weight="600">120 ml · Calming</text>
+  </g>
+</svg>
