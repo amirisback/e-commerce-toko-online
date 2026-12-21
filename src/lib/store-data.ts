@@ -16,37 +16,37 @@ export const CATEGORY_META: Record<
     label: "Serum",
     description:
       "Konsentrat aktif botani untuk menenangkan dan memperbaiki skin barrier.",
-    image: "/images/serum-centella.svg",
+    image: "/images/serum-centella.webp",
   },
   moisturizer: {
     label: "Moisturizer",
     description:
       "Pelembap ringan pengunci hidrasi tanpa rasa lengket di iklim tropis.",
-    image: "/images/moisturizer-ceramide.svg",
+    image: "/images/moisturizer-ceramide.webp",
   },
   sunscreen: {
     label: "Sunscreen",
     description:
       "Perlindungan spektrum luas UV tanpa white cast dan ramah kulit sensitif.",
-    image: "/images/sunscreen-uv.svg",
+    image: "/images/sunscreen-uv.webp",
   },
   cleanser: {
     label: "Cleanser",
     description:
       "Pembersih wajah pH rendah berbasis asam amino dan ekstrak tumbuhan.",
-    image: "/images/cleanser-matcha.svg",
+    image: "/images/cleanser-matcha.webp",
   },
   toner: {
     label: "Toner & Essence",
     description:
       "Hidrasi lapisan pertama untuk menyeimbangkan pH dan pori-pori.",
-    image: "/images/toner-mugwort.svg",
+    image: "/images/toner-mugwort.webp",
   },
   bundle: {
     label: "Ritual Set",
     description:
       "Paket perawatan harian hemat langsung dari studio formulasi Sora.",
-    image: "/images/bundle-glow.svg",
+    image: "/images/bundle-glow.webp",
   },
 };
 
@@ -78,11 +78,11 @@ export const PRODUCTS: Product[] = [
       "Serum bertekstur cair ringan dengan ekstrak Centella Asiatica segar hasil ekstraksi dingin untuk meredakan iritasi, kemerahan, dan menjaga elastisitas lapisan pelindung kulit tanpa pewangi sintetis.",
     howToUse:
       "Teteskan 3–4 tetes pada telapak tangan yang bersih setelah toner, tepuk lembut ke seluruh wajah dan leher pagi dan malam hari.",
-    image: "/images/serum-centella.svg",
+    image: "/images/serum-centella.webp",
     gallery: [
-      "/images/serum-centella.svg",
-      "/images/hero-botanica.svg",
-      "/images/bundle-glow.svg",
+      "/images/serum-centella.webp",
+      "/images/hero-botanica.webp",
+      "/images/bundle-glow.webp",
     ],
     rating: 4.9,
     reviewCount: 284,
@@ -166,11 +166,11 @@ export const PRODUCTS: Product[] = [
       "Pelembap bertekstur pudding-cream lembut yang meleleh seketika saat menyentuh kulit. Memperbaiki skin barrier yang kering atau terkelupas akibat AC dan polusi harian tanpa menyumbat pori.",
     howToUse:
       "Ambil secukupnya dengan spatula bersih, ratakan pada wajah dan leher sebagai langkah penutup skincare pagi dan malam.",
-    image: "/images/moisturizer-ceramide.svg",
+    image: "/images/moisturizer-ceramide.webp",
     gallery: [
-      "/images/moisturizer-ceramide.svg",
-      "/images/hero-botanica.svg",
-      "/images/bundle-glow.svg",
+      "/images/moisturizer-ceramide.webp",
+      "/images/hero-botanica.webp",
+      "/images/bundle-glow.webp",
     ],
     rating: 4.9,
     reviewCount: 219,
@@ -232,8 +232,8 @@ export const PRODUCTS: Product[] = [
       "Tabir surya harian dengan hasil akhir satin-matte alami yang nyaman untuk kulit tropis. Mengandung antioksidan teh hijau untuk melindungi kulit dari radikal bebas dan sinar biru.",
     howToUse:
       "Aplikasikan sebanyak 2 ruas jari secara merata ke wajah dan leher 15 menit sebelum beraktivitas di luar ruangan. Ulangi setiap 3 jam.",
-    image: "/images/sunscreen-uv.svg",
-    gallery: ["/images/sunscreen-uv.svg", "/images/hero-botanica.svg"],
+    image: "/images/sunscreen-uv.webp",
+    gallery: ["/images/sunscreen-uv.webp", "/images/hero-botanica.webp"],
     rating: 4.8,
     reviewCount: 312,
     isBestSeller: true,
@@ -294,8 +294,8 @@ export const PRODUCTS: Product[] = [
       "Gel pembersih wajah bebas SLS dan alkohol dengan busa mikro lembut. Mengangkat debu, sebum berlebih, dan sisa sunscreen sambil menjaga kelembapan alami kulit.",
     howToUse:
       "Busakan 1–2 pump dengan sedikit air, pijat lembut pada wajah yang basah selama 30 detik, lalu bilas hingga bersih.",
-    image: "/images/cleanser-matcha.svg",
-    gallery: ["/images/cleanser-matcha.svg", "/images/bundle-glow.svg"],
+    image: "/images/cleanser-matcha.webp",
+    gallery: ["/images/cleanser-matcha.webp", "/images/bundle-glow.webp"],
     rating: 4.9,
     reviewCount: 196,
     isBestSeller: true,
@@ -356,8 +356,8 @@ export const PRODUCTS: Product[] = [
       "Serum malam berbasis Bakuchiol murni yang bekerja menstimulasi regenerasi sel kulit dan menyamarkan garis halus tanpa efek mengelupas atau sensitivitas matahari seperti retinol sintetis.",
     howToUse:
       "Gunakan 2–3 tetes pada malam hari setelah toner, lanjutkan dengan moisturizer. Aman digunakan ibu hamil dan pemula anti-aging.",
-    image: "/images/serum-bakuchiol.svg",
-    gallery: ["/images/serum-bakuchiol.svg", "/images/hero-botanica.svg"],
+    image: "/images/serum-bakuchiol.webp",
+    gallery: ["/images/serum-bakuchiol.webp", "/images/hero-botanica.webp"],
     rating: 4.8,
     reviewCount: 147,
     isBestSeller: false,
@@ -417,8 +417,8 @@ export const PRODUCTS: Product[] = [
       "Pelembap water-gel transparan yang langsung memberi sensasi sejuk dan mengontrol produksi sebum hingga 8 jam. Non-comedogenic dan cepat menyerap.",
     howToUse:
       "Oleskan tipis dan merata pada seluruh wajah setelah serum. Ideal dipakai sebelum sunscreen dan makeup.",
-    image: "/images/moisturizer-gel.svg",
-    gallery: ["/images/moisturizer-gel.svg", "/images/hero-botanica.svg"],
+    image: "/images/moisturizer-gel.webp",
+    gallery: ["/images/moisturizer-gel.webp", "/images/hero-botanica.webp"],
     rating: 4.8,
     reviewCount: 164,
     isBestSeller: false,
@@ -468,8 +468,8 @@ export const PRODUCTS: Product[] = [
       "Toner-essence berbahan dasar air Mugwort fermentasi murni yang menenangkan kulit reaktif, membantu eksfoliasi sangat lembut dengan PHA, dan mempersiapkan kulit menyerap serum lebih optimal.",
     howToUse:
       "Tuang ke kapas atau telapak tangan, tepuk perlahan pada wajah bersih. Dapat digunakan sebagai kompres CSM selama 5 menit.",
-    image: "/images/toner-mugwort.svg",
-    gallery: ["/images/toner-mugwort.svg", "/images/hero-botanica.svg"],
+    image: "/images/toner-mugwort.webp",
+    gallery: ["/images/toner-mugwort.webp", "/images/hero-botanica.webp"],
     rating: 4.9,
     reviewCount: 138,
     isBestSeller: false,
@@ -520,8 +520,8 @@ export const PRODUCTS: Product[] = [
       "Cleansing balm bertekstur sorbet yang berubah menjadi minyak halus lalu teremulsi sempurna dengan air tanpa meninggalkan residu berkabut di mata.",
     howToUse:
       "Pijat lembut pada wajah kering selama 40 detik, tambahkan sedikit air hangat untuk emulsi susu, lalu bilas bersih.",
-    image: "/images/cleanser-oat.svg",
-    gallery: ["/images/cleanser-oat.svg"],
+    image: "/images/cleanser-oat.webp",
+    gallery: ["/images/cleanser-oat.webp"],
     rating: 4.8,
     reviewCount: 94,
     isBestSeller: false,
@@ -570,8 +570,8 @@ export const PRODUCTS: Product[] = [
       "Sunscreen spray berpartikel halus yang menyegarkan wajah siang hari tanpa merusak complexion. Praktis dibawa di tas kerja atau saat traveling.",
     howToUse:
       "Kocok perlahan, semprot merata dari jarak 15–20 cm dengan mata dan mulut tertutup setiap 3 jam sekali.",
-    image: "/images/sunscreen-mist.svg",
-    gallery: ["/images/sunscreen-mist.svg"],
+    image: "/images/sunscreen-mist.webp",
+    gallery: ["/images/sunscreen-mist.webp"],
     rating: 4.7,
     reviewCount: 112,
     isBestSeller: false,
@@ -622,11 +622,11 @@ export const PRODUCTS: Product[] = [
       "Paket perawatan inti 3 langkah untuk membangun ulang skin barrier sehat dari dasar. Harga khusus eksklusif pembelian langsung D2C tanpa komisi marketplace.",
     howToUse:
       "Langkah 1: Bersihkan dengan Matcha Cleanser. Langkah 2: Tenangkan dengan Centella Serum. Langkah 3: Kunci hidrasi dengan Ceramide Dew.",
-    image: "/images/bundle-glow.svg",
+    image: "/images/bundle-glow.webp",
     gallery: [
-      "/images/bundle-glow.svg",
-      "/images/serum-centella.svg",
-      "/images/moisturizer-ceramide.svg",
+      "/images/bundle-glow.webp",
+      "/images/serum-centella.webp",
+      "/images/moisturizer-ceramide.webp",
     ],
     rating: 5.0,
     reviewCount: 175,

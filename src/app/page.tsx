@@ -139,7 +139,7 @@ export default async function Home() {
             <div className="relative overflow-hidden rounded-3xl border border-border bg-surface-sage p-2 shadow-sm">
               <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-surface-sand/50">
                 <Image
-                  src="/images/hero-botanica.svg"
+                  src="/images/hero-botanica.webp"
                   alt="Koleksi Skincare Alami Sora Botanica"
                   fill
                   priority
